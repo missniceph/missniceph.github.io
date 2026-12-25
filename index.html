@@ -178,6 +178,13 @@ layout: default
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/missniceph/" target="_blank" rel="noopener">LinkedIn <span class="sr-only">(opens in a new tab)</span></a>
         </div>
 
+        <!-- For visitors whose computer has no mail app: copies the same address as the Email me button.
+             Hidden until the script in _layouts/default.html is ready, because it can't work without JavaScript. -->
+        <div class="copy-email" id="copy-email" hidden>
+          <p>Email app not opening? <button class="link-btn" type="button">Copy my email address</button></p>
+          <p class="copy-status" role="status"></p>
+        </div>
+
         <!-- SOCIAL MEDIA: to change a link, edit the href. To remove one, delete its whole <li> line. -->
         <p class="social-label" id="follow-label">Follow @missniceph</p>
         <ul class="social" aria-labelledby="follow-label">

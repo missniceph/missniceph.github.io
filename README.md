@@ -7,6 +7,7 @@ Live at **https://missniceph.github.io**
 | File or folder | What it is | When you'd touch it |
 |---|---|---|
 | `index.html` | The words and links on your home page | To change any text, link or role |
+| `selected-work/index.html` | Your Selected work page | To edit, add or remove a project (see below) |
 | `_posts/` | **Your updates (articles).** One file per update | Every time you publish an update |
 | `_drafts/TEMPLATE-copy-me.md` | A ready-made template for a new update. Never published | Copy it when starting an update |
 | `images/updates/` | Photos for your updates | When an update has a photo |
@@ -61,6 +62,17 @@ Updates appear on your home page (the 3 newest), on their own page at **missnice
 - **A date in the future** keeps the update hidden until that day. It only appears once GitHub next rebuilds the site, which happens whenever you change any file.
 - **If something looks wrong** after you commit, GitHub usually couldn't read the top part of the file. Check that it starts and ends with `---`, and that the title and description are inside "straight quotes". GitHub emails you if a build fails.
 - **Prefer to write in Word or Google Docs?** Send the text to Claude and ask for it to be posted as an update.
+
+## Edit your Selected work page
+
+Open `selected-work/index.html` and click the pencil ✏️. Each project starts at `<article class="case"` and ends at `</article>`.
+
+- **To change words:** edit only the text *between* the tags.
+- **To add a line to a project:** copy one `<div>` … `</div>` block, then change the label (`<dt>`) and the words (`<dd>`).
+- **To add a project:** copy a whole project, paste it below, and give it a new `id`.
+- **To remove a project:** delete it from `<article class="case"` to `</article>`.
+
+Only add results you can back up, and get clearance for anything that isn't already public.
 
 ## Change your photo
 

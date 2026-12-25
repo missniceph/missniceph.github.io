@@ -92,6 +92,8 @@ data-user="delacruzcrystaleunice" data-domain="gmail.com"
 
 The page puts it together only when someone uses the **Email me** button, so it never appears as text and is harder for spam bots to collect.
 
+Under the buttons, **Copy my email address** is for visitors whose computer has no mail app. It uses the same two parts, so you only change your email in one place.
+
 ## Social media links
 
 Search for `missniceph`. Your links are in two files: `index.html` (the hero and Nice to Know buttons and the Contact section icons) and `_layouts/default.html` (the footer at the bottom of every page). To change one, edit the address inside `href="..."` everywhere it appears. To remove an icon, delete its whole line, the one that starts with `<li>`.

@@ -154,17 +154,52 @@
       if (wide.addEventListener) wide.addEventListener('change', function () { setOpen(false); });
     })();
 
-    // Email button: the address is put together only when someone is about to use the button,
-    // so it never appears on the page as plain text.
+    // Email button and "Copy my email address": the address is put together only when someone
+    // is about to use one of them, so it never appears on the page as plain text.
     (function () {
       var btn = document.getElementById('email-btn');
       if (!btn) return;
       var user = btn.dataset.user, domain = btn.dataset.domain;
       if (!user || !domain || user.indexOf('YOUR-') === 0) return; // email not set up yet
-      function arm() { btn.href = 'mailto:' + user + '@' + domain; }
+      function address() { return user + '@' + domain; }
+      function arm() { btn.href = 'mailto:' + address(); }
       ['pointerenter', 'touchstart', 'focus', 'click'].forEach(function (ev) {
         btn.addEventListener(ev, arm, { passive: true });
       });
+
+      var box = document.getElementById('copy-email');
+      if (!box) return;
+      var status = box.querySelector('.copy-status');
+      // Older way to copy, for browsers (and browsers inside other apps) that block the newer one
+      function copyOldWay() {
+        var copied = false;
+        function onCopy(e) {
+          e.clipboardData.setData('text/plain', address());
+          e.preventDefault();
+          copied = true;
+        }
+        document.addEventListener('copy', onCopy);
+        try { copied = document.execCommand('copy') && copied; } catch (e) { copied = false; }
+        document.removeEventListener('copy', onCopy);
+        return copied;
+      }
+      function say(copied) {
+        status.textContent = copied
+          ? 'Copied. Now paste it into a new email.'
+          : 'Your browser blocked copying. Please message me on LinkedIn instead.';
+      }
+      box.querySelector('button').addEventListener('click', function () {
+        status.textContent = ''; // so screen readers announce the message again on a second press
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(address()).then(
+            function () { say(true); },
+            function () { say(copyOldWay()); }
+          );
+        } else {
+          setTimeout(function () { say(copyOldWay()); }, 0);
+        }
+      });
+      box.hidden = false;
     })();
 
     document.getElementById('year').textContent = new Date().getFullYear();

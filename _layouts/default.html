@@ -68,7 +68,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/">Nice Dela Cruz</a>
-      <!-- Phones only: this button opens the links below. On tablets and laptops the links always show. -->
+      <!-- Phones and tablets: this button opens the links below. On laptops the links always show. -->
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-bars" d="M4 8h16M4 16h16"/><path class="icon-cross" d="M6 6l12 12M18 6L6 18"/></svg>
         Menu
@@ -77,6 +77,7 @@
         <a href="/#about">About</a>
         <a href="/#work">What I do</a>
         <a href="/#experience">Experience</a>
+        <a href="/selected-work/"{% if page.url contains '/selected-work/' %} aria-current="page"{% endif %}>Selected work</a>
         <a href="/#nice-to-know">Nice to Know</a>
         {%- if site.posts.size > 0 %}
         <a href="/updates/"{% if page.url contains '/updates/' %} aria-current="page"{% endif %}>Updates</a>
@@ -133,12 +134,12 @@
       sync();
     })();
 
-    // Phone menu: opens with the Menu button; closes after choosing a link, tapping elsewhere,
+    // Phone and tablet menu: opens with the Menu button; closes after choosing a link, tapping elsewhere,
     // moving on with the keyboard, pressing Escape, or turning the phone to a wider screen.
     (function () {
       var btn = document.querySelector('.menu-toggle');
       var nav = document.getElementById('site-nav');
-      var wide = matchMedia('(min-width: 761px)');
+      var wide = matchMedia('(min-width: 921px)');
       function isOpen() { return btn.getAttribute('aria-expanded') === 'true'; }
       function setOpen(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
       function closeIfOutside(e) {
